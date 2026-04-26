@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wolf2XFinder - Setup Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .step { background: rgba(163,125,55,0.1); border-left: 4px solid var(--accent); padding: 15px; margin: 15px 0; }
+    .step-num { display: inline-block; background: var(--accent); color: #000; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 30px; font-weight: bold; margin-right: 10px; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { padding: 8px 0; padding-left: 30px; position: relative; }
+    .checklist li:before { content: "☐"; position: absolute; left: 0; color: var(--accent); font-size: 1.2em; }
+    .checklist li.done:before { content: "☑"; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="logo" src="images/logo/wolf2xfinder.png" alt="Wolf2XFinder" />
+      </div>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="setup.html">Setup</a>
+        <a href="keywords.html">API/Keywords</a>
+        <a href="programming.html">Examples</a>
+        <a href="index.html#commands">Commands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1><i class="fas fa-wrench"></i> Complete Setup Guide</h1>
+      <p class="lead">Get Wolf2XFinder running with dashboard integration in 10 minutes.</p>
+    </section>
+
+    <section class="card">
+      <h2><i class="fab fa-python"></i> Part 1: Python Package Installation</h2>
+      
+      <div class="step">
+        <span class="step-num">1</span>
+        <strong>Navigate to Project Directory</strong>
+        <div class="codeblock">
+          <pre><code>cd C:\Users\HP\Downloads\Wolf2X-Finder</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">2</span>
+        <strong>Install Package</strong>
+        <div class="codeblock">
+          <pre><code>pip install -e .</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">3</span>
+        <strong>Verify Installation</strong>
+        <div class="codeblock">
+          <pre><code>wolf2xfinder --help</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">4</span>
+        <strong>Test Basic Scan</strong>
+        <div class="codeblock">
+          <pre><code>wolf2xfinder scan https://example.com --max-pages 2</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-server"></i> Part 2: XAMPP Dashboard Setup</h2>
+
+      <div class="step">
+        <span class="step-num">1</span>
+        <strong>Install XAMPP</strong><br>
+        Download from <a href="https://www.apachefriends.org">apachefriends.org</a> and install to <code>C:\xampp</code>
+      </div>
+
+      <div class="step">
+        <span class="step-num">2</span>
+        <strong>Start XAMPP Services</strong><br>
+        Open XAMPP Control Panel → Click <strong>Start</strong> for Apache and MySQL
+      </div>
+
+      <div class="step">
+        <span class="step-num">3</span>
+        <strong>Create Database</strong>
+        <ol>
+          <li>Open <a href="http://localhost/phpmyadmin" target="_blank">http://localhost/phpmyadmin</a></li>
+          <li>Click <strong>New</strong> (top left)</li>
+          <li>Database name: <code>wolf2x_db</code></li>
+          <li>Click <strong>Create</strong></li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <span class="step-num">4</span>
+        <strong>Import Database Schema</strong>
+        <ol>
+          <li>Select <code>wolf2x_db</code> database</li>
+          <li>Go to <strong>Import</strong> tab</li>
+          <li>Choose file: <code>C:\Users\HP\Downloads\Wolf2X-Finder\php\db.sql</code></li>
+          <li>Click <strong>Go</strong></li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <span class="step-num">5</span>
+        <strong>Deploy PHP Files</strong>
+        <p><strong>Option A - Copy folder:</strong></p>
+        <div class="codeblock">
+          <pre><code>xcopy /E /I "C:\Users\HP\Downloads\Wolf2X-Finder" "C:\xampp\htdocs\Wolf2X-Finder"</code></pre>
+        </div>
+        <p><strong>Option B - Create Symlink (recommended for development):</strong></p>
+        <div class="codeblock">
+          <pre><code>mklink /D C:\xampp\htdocs\Wolf2X-Finder C:\Users\HP\Downloads\Wolf2X-Finder</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">6</span>
+        <strong>Configure Database Connection</strong>
+        <div class="codeblock">
+          <pre><code>copy php\config.sample.php php\config.php</code></pre>
+        </div>
+        <p>Edit <code>php/config.php</code>:</p>
+        <div class="codeblock">
+          <pre><code>&lt;?php
+return [
+    'db_host' => 'localhost',
+    'db_user' => 'root',
+    'db_pass' => '',        // XAMPP default is empty
+    'db_name' => 'wolf2x_db',
+];</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">7</span>
+        <strong>Access Dashboard</strong><br>
+        Open: <a href="http://localhost/Wolf2X-Finder/php/dashboard/" target="_blank">http://localhost/Wolf2X-Finder/php/dashboard/</a>
+      </div>
+
+      <div class="step">
+        <span class="step-num">8</span>
+        <strong>Test API Connection</strong>
+        <div class="codeblock">
+          <pre><code>wolf2xfinder test-push http://localhost/Wolf2X-Finder/php/api/ingest.php</code></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="step-num">9</span>
+        <strong>Run First Dashboard Scan</strong>
+        <div class="codeblock">
+          <pre><code>wolf2xfinder scan https://example.com --push-url http://localhost/Wolf2X-Finder/php/api/ingest.php</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-check-square"></i> Setup Checklist</h2>
+      <ul class="checklist">
+        <li>Python 3.9+ installed</li>
+        <li>Wolf2XFinder package installed</li>
+        <li>wolf2xfinder command works</li>
+        <li>XAMPP installed</li>
+        <li>Apache running</li>
+        <li>MySQL running</li>
+        <li>Database created</li>
+        <li>Schema imported</li>
+        <li>Files deployed to htdocs</li>
+        <li>config.php created</li>
+        <li>Dashboard accessible</li>
+        <li>API test successful</li>
+        <li>First scan completed</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-link"></i> Quick Reference URLs</h2>
+      <div class="grid2">
+        <div class="kv"><div class="k">Dashboard</div><div class="v"><a href="http://localhost/Wolf2X-Finder/php/dashboard/">http://localhost/Wolf2X-Finder/php/dashboard/</a></div></div>
+        <div class="kv"><div class="k">API Ingest</div><div class="v">http://localhost/Wolf2X-Finder/php/api/ingest.php</div></div>
+        <div class="kv"><div class="k">API Stats</div><div class="v">http://localhost/Wolf2X-Finder/php/api/stats.php</div></div>
+        <div class="kv"><div class="k">phpMyAdmin</div><div class="v"><a href="http://localhost/phpmyadmin">http://localhost/phpmyadmin</a></div></div>
+        <div class="kv"><div class="k">XAMPP Control Panel</div><div class="v">C:\xampp\xampp-control.exe</div></div>
+        <div class="kv"><div class="k">Apache Logs</div><div class="v">C:\xampp\apache\logs\error.log</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-life-ring"></i> Troubleshooting</h2>
+      
+      <h3>Port Conflicts</h3>
+      <p>If Apache won't start, check if ports 80 or 443 are in use:</p>
+      <div class="codeblock">
+        <pre><code>netstat -ano | findstr :80
+netstat -ano | findstr :443</code></pre>
+      </div>
+
+      <h3>MySQL Won't Start</h3>
+      <ul>
+        <li>Check if another MySQL service is running</li>
+        <li>Delete <code>C:\xampp\mysql\data\ibdata1</code> if corrupted (will reset data)</li>
+      </ul>
+
+      <h3>404 Errors</h3>
+      <ul>
+        <li>Verify folder exists at <code>C:\xampp\htdocs\Wolf2X-Finder\</code></li>
+        <li>Check Apache is running in XAMPP Control Panel</li>
+        <li>Try alternative URL: <code>http://localhost/php/api/ingest.php</code></li>
+      </ul>
+
+      <h3>Database Connection Failed</h3>
+      <ul>
+        <li>Verify config.php exists</li>
+        <li>Check credentials match phpMyAdmin login</li>
+        <li>Ensure database 'wolf2x_db' exists</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-image"><img src="images/footer.png" alt="Cyber Wolf Team" /></div>
+      <div>Cyber Wolf Team - www.cyberwolf.pro</div>
+      <div class="muted">Use only on systems you own or where you have explicit permission.</div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

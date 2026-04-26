@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wolf2XFinder - Scanning Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .scan-hero {
+      min-height: auto;
+      padding: 80px 0 40px;
+    }
+    .scan-hero h1 {
+      font-size: 48px;
+    }
+    .scan-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .scan-type-card {
+      border: 1px solid var(--grid);
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+    .scan-type-card:hover {
+      border-color: var(--accent);
+    }
+    .scan-type-card .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .scan-type-card h3 {
+      color: var(--accent);
+      margin: 0 0 8px 0;
+    }
+    .scan-type-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    .option-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    .option-table th,
+    .option-table td {
+      border: 1px solid var(--grid);
+      padding: 12px;
+      text-align: left;
+    }
+    .option-table th {
+      background: rgba(0,0,0,0.15);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .option-table code {
+      color: var(--accent);
+    }
+    .example-box {
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin: 16px 0;
+      background: rgba(0,0,0,0.10);
+    }
+    .example-box h4 {
+      margin: 0 0 8px 0;
+      color: var(--accent);
+    }
+    .workflow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 20px 0;
+    }
+    .workflow-step {
+      border: 1px solid var(--grid);
+      padding: 12px 16px;
+      text-align: center;
+    }
+    .workflow-step .num {
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .workflow-step .label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .workflow-arrow {
+      color: var(--accent);
+      font-size: 20px;
+    }
+    .severity-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 3px;
+    }
+    .severity-critical { background: #dc3545; color: white; }
+    .severity-high { background: #fd7e14; color: white; }
+    .severity-medium { background: #ffc107; color: #111; }
+    .severity-low { background: #28a745; color: white; }
+    .severity-info { background: #6c757d; color: white; }
+    .tip-box {
+      border: 1px solid var(--accent);
+      padding: 16px;
+      margin: 16px 0;
+    }
+    .tip-box::before {
+      content: "Tip: ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html">
+          <img class="logo" src="images/logo/wolf2xfinder.png" alt="Wolf2XFinder" />
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="Install.html">Install</a>
+        <a href="Scan.html">Scan</a>
+        <a href="Payloads.html">Payloads</a>
+        <a href="Reports.html">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero scan-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-left">
+          <h1>Scanning Guide</h1>
+          <p>Comprehensive guide to running vulnerability scans with Wolf2XFinder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Vulnerability Scan Types</h2>
+      <div class="scan-type-grid">
+        <div class="scan-type-card">
+          <div class="icon"><img src="images/svg/icon-fire.svg" alt="XSS" width="28" height="28"></div>
+          <h3>XSS Detection</h3>
+          <p>Cross-Site Scripting vulnerabilities including reflected, stored, and DOM-based XSS.</p>
+        </div>
+        <div class="scan-type-card">
+          <div class="icon"><img src="images/svg/icon-injection.svg" alt="SQL Injection" width="28" height="28"></div>
+          <h3>SQL Injection</h3>
+          <p>SQL injection flaws in query parameters, forms, and headers with error-based detection.</p>
+        </div>
+        <div class="scan-type-card">
+          <div class="icon"><img src="images/svg/icon-redirect.svg" alt="Open Redirect" width="28" height="28"></div>
+          <h3>Open Redirect</h3>
+          <p>Unvalidated redirects and forwards that could lead to phishing attacks.</p>
+        </div>
+        <div class="scan-type-card">
+          <div class="icon"><img src="images/svg/icon-shield.svg" alt="Security Headers" width="28" height="28"></div>
+          <h3>Security Headers</h3>
+          <p>Missing or misconfigured security headers like CSP, HSTS, X-Frame-Options.</p>
+        </div>
+        <div class="scan-type-card">
+          <div class="icon"><img src="images/svg/icon-unlock.svg" alt="CSRF" width="28" height="28"></div>
+          <h3>CSRF Detection</h3>
+          <p>Cross-Site Request Forgery protection validation on forms and state-changing endpoints.</p>
+        </div>
+        <div class="scan-type-card">
+          <div class="icon"><img src="images/svg/icon-folder.svg" alt="Directory Traversal" width="28" height="28"></div>
+          <h3>Directory Traversal</h3>
+          <p>Path traversal vulnerabilities allowing unauthorized file access.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Basic Scan Command</h2>
+      <p>The simplest way to start scanning:</p>
+      <div class="codeblock">
+        <button class="copy" data-copy-target="basicScan">Copy</button>
+        <pre id="basicScan"><code>wolf2xfinder scan https://example.com</code></pre>
+      </div>
+      <p>This performs a full crawl and vulnerability assessment with default settings.</p>
+    </section>
+
+    <section class="card">
+      <h2>Command Line Options</h2>
+      <table class="option-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Short</th>
+            <th>Default</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--timeout</code></td>
+            <td><code>-t</code></td>
+            <td>12</td>
+            <td>Request timeout in seconds</td>
+          </tr>
+          <tr>
+            <td><code>--max-pages</code></td>
+            <td><code>-m</code></td>
+            <td>10</td>
+            <td>Maximum pages to crawl</td>
+          </tr>
+          <tr>
+            <td><code>--user-agent</code></td>
+            <td><code>-ua</code></td>
+            <td>Wolf2XFinder/1.0</td>
+            <td>Custom User-Agent string</td>
+          </tr>
+          <tr>
+            <td><code>--insecure</code></td>
+            <td><code>-k</code></td>
+            <td>false</td>
+            <td>Disable TLS certificate verification</td>
+          </tr>
+          <tr>
+            <td><code>--out</code></td>
+            <td><code>-o</code></td>
+            <td>report</td>
+            <td>Output directory for reports</td>
+          </tr>
+          <tr>
+            <td><code>--formats</code></td>
+            <td><code>-f</code></td>
+            <td>json</td>
+            <td>Report formats (json,html,csv,pdf)</td>
+          </tr>
+          <tr>
+            <td><code>--payloads</code></td>
+            <td><code>-p</code></td>
+            <td>built-in</td>
+            <td>Custom payloads file path</td>
+          </tr>
+          <tr>
+            <td><code>--threads</code></td>
+            <td><code>-T</code></td>
+            <td>5</td>
+            <td>Number of concurrent threads</td>
+          </tr>
+          <tr>
+            <td><code>--depth</code></td>
+            <td><code>-d</code></td>
+            <td>3</td>
+            <td>Crawl depth limit</td>
+          </tr>
+          <tr>
+            <td><code>--scope</code></td>
+            <td><code>-s</code></td>
+            <td>domain</td>
+            <td>Scan scope (domain, subtree, page)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Scanning Examples</h2>
+      
+      <div class="example-box">
+        <h4>Quick Single-Page Scan</h4>
+        <p>Scan only the target URL without crawling:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="quickScan">Copy</button>
+          <pre id="quickScan"><code>wolf2xfinder scan https://example.com --scope page --max-pages 1</code></pre>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h4>Full Site Scan with All Reports</h4>
+        <p>Comprehensive scan with all output formats:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="fullScan">Copy</button>
+          <pre id="fullScan"><code>wolf2xfinder scan https://example.com --out full_report --formats pdf,html,csv,json --max-pages 50</code></pre>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h4>Authenticated Scan</h4>
+        <p>Scan with session cookies or authentication headers:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="authScan">Copy</button>
+          <pre id="authScan"><code>wolf2xfinder scan https://example.com --cookie "session=abc123" --header "Authorization: Bearer token123"</code></pre>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h4>Stealth Scan</h4>
+        <p>Low-and-slow scan with custom user-agent and delays:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="stealthScan">Copy</button>
+          <pre id="stealthScan"><code>wolf2xfinder scan https://example.com --user-agent "Mozilla/5.0" --timeout 30 --threads 1 --delay 2000</code></pre>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h4>Specific Vulnerability Scan</h4>
+        <p>Target only specific vulnerability types:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="specificScan">Copy</button>
+          <pre id="specificScan"><code>wolf2xfinder scan https://example.com --vulns xss,sqli --payloads custom_xss.txt</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Scanning Workflow</h2>
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <div class="num">1</div>
+          <div class="label">Target Validation</div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="num">2</div>
+          <div class="label">Discovery</div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="num">3</div>
+          <div class="label">Crawling</div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="num">4</div>
+          <div class="label">Testing</div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="num">5</div>
+          <div class="label">Analysis</div>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <div class="workflow-step">
+          <div class="num">6</div>
+          <div class="label">Reporting</div>
+        </div>
+      </div>
+      <ol>
+        <li><strong>Target Validation:</strong> Verifies the target URL is accessible and within scope</li>
+        <li><strong>Discovery:</strong> Identifies entry points (forms, parameters, headers)</li>
+        <li><strong>Crawling:</strong> Navigates the application up to max-pages limit</li>
+        <li><strong>Testing:</strong> Sends payloads and analyzes responses</li>
+        <li><strong>Analysis:</strong> Correlates findings and removes duplicates</li>
+        <li><strong>Reporting:</strong> Generates reports in specified formats</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Severity Levels</h2>
+      <p>Findings are classified by severity:</p>
+      <table class="option-table">
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Description</th>
+            <th>Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="severity-badge severity-critical">CRITICAL</span></td>
+            <td>Immediate risk of data breach or system compromise</td>
+            <td>SQL injection, RCE, authentication bypass</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge severity-high">HIGH</span></td>
+            <td>Significant security risk requiring urgent attention</td>
+            <td>Stored XSS, sensitive data exposure, CSRF on critical actions</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge severity-medium">MEDIUM</span></td>
+            <td>Moderate risk that should be addressed</td>
+            <td>Reflected XSS, missing security headers, open redirect</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge severity-low">LOW</span></td>
+            <td>Low risk issues with limited impact</td>
+            <td>Information disclosure, verbose error messages</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge severity-info">INFO</span></td>
+            <td>Informational findings, no direct risk</td>
+            <td>Technology detection, server headers</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Best Practices</h2>
+      <div class="tip-box">
+        Always obtain written permission before scanning any system you don't own. Unauthorized scanning may violate laws.
+      </div>
+      <ul>
+        <li>Start with small scope and gradually expand</li>
+        <li>Use appropriate timeouts for slow applications</li>
+        <li>Review findings manually to eliminate false positives</li>
+        <li>Save reports for compliance and remediation tracking</li>
+        <li>Schedule regular scans for continuous security monitoring</li>
+        <li>Update payloads regularly with new attack vectors</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-image"><img src="images/footer.png" alt="Cyber Wolf Team" /></div>
+      <div>Cyber Wolf Team - www.cyberwolf.pro</div>
+      <div class="muted">Use only on systems you own or where you have explicit permission.</div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

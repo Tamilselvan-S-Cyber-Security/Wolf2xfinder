@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wolf2XFinder - Installation Guide</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .install-hero {
+      min-height: auto;
+      padding: 80px 0 40px;
+    }
+    .install-hero h1 {
+      font-size: 48px;
+    }
+    .step-card {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 30px;
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+      border-radius: 50%;
+      margin-right: 12px;
+    }
+    .step-title {
+      display: inline-flex;
+      align-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .requirement-item {
+      border: 1px solid var(--grid);
+      padding: 16px;
+      text-align: center;
+    }
+    .requirement-item .icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    .requirement-item .name {
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .requirement-item .version {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .os-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .os-item {
+      border: 1px solid var(--grid);
+      padding: 12px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .os-item:hover {
+      border-color: var(--accent);
+    }
+    .os-name {
+      font-weight: 800;
+      color: var(--text);
+    }
+    .os-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .troubleshoot-list {
+      list-style: none;
+      padding: 0;
+    }
+    .troubleshoot-list li {
+      border-left: 2px solid var(--accent);
+      padding-left: 16px;
+      margin-bottom: 16px;
+    }
+    .troubleshoot-list .issue {
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .troubleshoot-list .solution {
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html">
+          <img class="logo" src="images/logo/wolf2xfinder.png" alt="Wolf2XFinder" />
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="Install.html">Install</a>
+        <a href="Scan.html">Scan</a>
+        <a href="Payloads.html">Payloads</a>
+        <a href="Reports.html">Reports</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero install-hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="hero-left">
+          <h1>Installation Guide</h1>
+          <p>Complete setup instructions for Wolf2XFinder on all supported platforms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>System Requirements</h2>
+      <div class="requirements-grid">
+        <div class="requirement-item">
+          <div class="icon"><img src="images/svg/icon-python.svg" alt="Python" width="24" height="24"></div>
+          <div class="name">Python</div>
+          <div class="version">3.8 or higher</div>
+        </div>
+        <div class="requirement-item">
+          <div class="icon"><img src="images/svg/icon-package.svg" alt="Package" width="24" height="24"></div>
+          <div class="name">pip</div>
+          <div class="version">21.0 or higher</div>
+        </div>
+        <div class="requirement-item">
+          <div class="icon"><img src="images/svg/icon-disk.svg" alt="Disk" width="24" height="24"></div>
+          <div class="name">Disk Space</div>
+          <div class="version">50MB minimum</div>
+        </div>
+        <div class="requirement-item">
+          <div class="icon"><img src="images/svg/icon-network.svg" alt="Network" width="24" height="24"></div>
+          <div class="name">Network</div>
+          <div class="version">Internet for install</div>
+        </div>
+      </div>
+
+      <h3>Supported Operating Systems</h3>
+      <div class="os-grid">
+        <div class="os-item">
+          <div class="os-name">Windows</div>
+          <div class="os-status">10/11 (64-bit)</div>
+        </div>
+        <div class="os-item">
+          <div class="os-name">macOS</div>
+          <div class="os-status">10.15+ (Intel/Apple Silicon)</div>
+        </div>
+        <div class="os-item">
+          <div class="os-name">Linux</div>
+          <div class="os-status">Ubuntu 18.04+, Debian 10+</div>
+        </div>
+        <div class="os-item">
+          <div class="os-name">Kali Linux</div>
+          <div class="os-status">2021.1+ (Recommended)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Installation Steps</h2>
+      
+      <div class="step-card">
+        <div class="step-title"><span class="step-number">1</span>Download the Source Code</div>
+        <p>Clone the repository from GitHub or download the latest release:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="cloneCmd">Copy</button>
+          <pre id="cloneCmd"><code>git clone https://github.com/cyberwolf/wolf2xfinder.git
+cd wolf2xfinder</code></pre>
+        </div>
+        <p>Or download and extract the ZIP file from the releases page.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-title"><span class="step-number">2</span>Create Virtual Environment (Recommended)</div>
+        <p>Isolate dependencies by creating a virtual environment:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="venvCmd">Copy</button>
+          <pre id="venvCmd"><code># Windows
+python -m venv venv
+venv\Scripts\activate
+
+# macOS/Linux
+python3 -m venv venv
+source venv/bin/activate</code></pre>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-title"><span class="step-number">3</span>Install Dependencies</div>
+        <p>Install Wolf2XFinder in development mode with all required packages:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="installCmd">Copy</button>
+          <pre id="installCmd"><code>python -m pip install -e .</code></pre>
+        </div>
+        <p>This installs the package along with dependencies like:</p>
+        <ul class="muted">
+          <li>requests - HTTP library for web requests</li>
+          <li>beautifulsoup4 - HTML parsing for crawling</li>
+          <li>reportlab - PDF report generation</li>
+          <li>jinja2 - HTML template engine</li>
+          <li>colorama - Cross-platform colored terminal output</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div class="step-title"><span class="step-number">4</span>Verify Installation</div>
+        <p>Confirm the installation was successful:</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="verifyCmd">Copy</button>
+          <pre id="verifyCmd"><code>wolf2xfinder --help
+wolf2xfinder --version</code></pre>
+        </div>
+        <p>You should see the help menu and version information displayed.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Platform-Specific Notes</h2>
+      
+      <h3>Windows Installation</h3>
+      <p>If you encounter permission issues, run Command Prompt as Administrator or use:</p>
+      <div class="codeblock">
+        <button class="copy" data-copy-target="winCmd">Copy</button>
+        <pre id="winCmd"><code>python -m pip install -e . --user</code></pre>
+      </div>
+
+      <h3>macOS Installation</h3>
+      <p>On macOS, you may need to install certificates for SSL verification:</p>
+      <div class="codeblock">
+        <button class="copy" data-copy-target="macCmd">Copy</button>
+        <pre id="macCmd"><code>/Applications/Python\ 3.x/Install\ Certificates.command</code></pre>
+      </div>
+
+      <h3>Linux Installation</h3>
+      <p>Install system dependencies first:</p>
+      <div class="codeblock">
+        <button class="copy" data-copy-target="linuxCmd">Copy</button>
+        <pre id="linuxCmd"><code># Ubuntu/Debian
+sudo apt-get update
+sudo apt-get install python3-dev python3-pip
+
+# RHEL/CentOS/Fedora
+sudo dnf install python3-devel python3-pip</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Troubleshooting</h2>
+      <ul class="troubleshoot-list">
+        <li>
+          <div class="issue">ModuleNotFoundError: No module named 'wolf2xfinder'</div>
+          <div class="solution">Ensure you ran <code>pip install -e .</code> from the project root directory and your virtual environment is activated.</div>
+        </li>
+        <li>
+          <div class="issue">Permission denied when installing</div>
+          <div class="solution">Use <code>--user</code> flag or run with elevated permissions. Prefer virtual environments to avoid system-wide changes.</div>
+        </li>
+        <li>
+          <div class="issue">SSL certificate verification failed</div>
+          <div class="solution">Update certificates or use <code>--insecure</code> flag during scans (not recommended for production).</div>
+        </li>
+        <li>
+          <div class="issue">PDF report generation fails</div>
+          <div class="solution">Ensure reportlab is installed: <code>pip install reportlab</code>. On Linux, you may need <code>libffi-dev</code>.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Uninstallation</h2>
+      <p>To remove Wolf2XFinder:</p>
+      <div class="codeblock">
+        <button class="copy" data-copy-target="uninstallCmd">Copy</button>
+        <pre id="uninstallCmd"><code>pip uninstall wolf2xfinder</code></pre>
+      </div>
+      <p>Then delete the project directory if you no longer need the source code.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-image"><img src="images/footer.png" alt="Cyber Wolf Team" /></div>
+      <div>Cyber Wolf Team - www.cyberwolf.pro</div>
+      <div class="muted">Use only on systems you own or where you have explicit permission.</div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
