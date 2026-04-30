@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wolf2XFinder - Programming Examples & Code</title>
+  <link rel="icon" type="image/png" href="images/logo/wolf2xfinder.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .example-card { background: rgba(0, 229, 255, 0.05); border: 1px solid var(--grid); border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .example-title { color: var(--accent); font-size: 18px; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .tag { display: inline-block; background: rgba(0, 229, 255, 0.2); color: var(--accent); padding: 2px 10px; border-radius: 12px; font-size: 12px; margin-right: 5px; }
+    .code-output { background: #1a1a2e; color: #00ff88; padding: 15px; border-radius: 8px; margin-top: 15px; font-family: monospace; font-size: 13px; }
+    .tab-buttons { display: flex; gap: 10px; margin-bottom: 15px; }
+    .tab-btn { background: var(--header); color: var(--text); border: 1px solid var(--grid); padding: 8px 16px; cursor: pointer; border-radius: 4px; }
+    .tab-btn.active { background: var(--accent); color: #0B0F1A; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .highlight { color: var(--accent); }
+    .syntax-kw { color: #c586c0; }  /* Keywords */
+    .syntax-str { color: #ce9178; } /* Strings */
+    .syntax-func { color: #dcdcaa; } /* Functions */
+    .syntax-comment { color: #6a9955; } /* Comments */
+    .syntax-class { color: #4ec9b0; } /* Classes */
+  </style>
+  <script>(function(){try{var t=localStorage.getItem("w2x-theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="logo" src="images/logo/wolf2xfinder.png" alt="Wolf2XFinder" />
+      </div>
+      <nav class="nav">
+        <a href="main.html">Home</a>
+        <a href="setup.html">Setup</a>
+        <a href="keywords.html">API/Keywords</a>
+        <a href="programming.html">Examples</a>
+        <a href="main.html#commands">Commands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1><i class="fas fa-code"></i> Programming Examples & Code</h1>
+      <p class="lead">Complete code examples for using Wolf2XFinder in your Python projects.</p>
+      
+      <div class="badges">
+        <span class="tag">Python 3.9+</span>
+        <span class="tag">Beginner</span>
+        <span class="tag">Advanced</span>
+        <span class="tag">API</span>
+        <span class="tag">CLI</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tab-buttons">
+        <button class="tab-btn active" onclick="showTab('basic', this)">Basic Usage</button>
+        <button class="tab-btn" onclick="showTab('advanced', this)">Advanced</button>
+        <button class="tab-btn" onclick="showTab('integration', this)">Integration</button>
+        <button class="tab-btn" onclick="showTab('automation', this)">Automation</button>
+      </div>
+    </section>
+
+    <!-- Basic Usage Tab -->
+    <div id="basic" class="tab-content active">
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-play-circle"></i> Example 1: Basic Scan</div>
+        <p>Simple vulnerability scan with default settings.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex1">Copy</button>
+          <pre id="ex1"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+
+<span class="syntax-comment"># Create configuration</span>
+config = ScanConfig(url=<span class="syntax-str">"https://example.com"</span>)
+
+<span class="syntax-comment"># Initialize scanner</span>
+finder = Wolf2XFinder(config)
+
+<span class="syntax-comment"># Run scan</span>
+results = finder.scan_all()
+
+<span class="syntax-comment"># Print findings</span>
+<span class="syntax-kw">for</span> finding <span class="syntax-kw">in</span> results.findings:
+    <span class="syntax-func">print</span>(<span class="syntax-str">f"{finding.vuln_type}: {finding.severity}"</span>)</code></pre>
+        </div>
+        <div class="code-output">
+<i class="fas fa-terminal"></i> Output:
+═══════════════════════════════════════
+XSS: Medium
+SQL_INJECTION: High
+MISSING_HEADER: Low
+═══════════════════════════════════════
+Total: 3 findings</div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-cog"></i> Example 2: Custom Configuration</div>
+        <p>Scan with custom timeout, page limit, and user agent.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex2">Copy</button>
+          <pre id="ex2"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+
+config = ScanConfig(
+    url=<span class="syntax-str">"https://example.com"</span>,
+    timeout=<span class="syntax-str">15.0</span>,           <span class="syntax-comment"># Request timeout in seconds</span>
+    max_pages=<span class="syntax-str">20</span>,           <span class="syntax-comment"># Maximum pages to crawl</span>
+    user_agent=<span class="syntax-str">"MyScanner/1.0"</span>,  <span class="syntax-comment"># Custom User-Agent</span>
+    verify_tls=<span class="syntax-str">True</span>,          <span class="syntax-comment"># Verify SSL certificates</span>
+    rate_limit=<span class="syntax-str">0.5</span>            <span class="syntax-comment"># Delay between requests</span>
+)
+
+finder = Wolf2XFinder(config)
+results = finder.scan_all()
+
+<span class="syntax-func">print</span>(<span class="syntax-str">f"Scanned {results.total_pages} pages"</span>)
+<span class="syntax-func">print</span>(<span class="syntax-str">f"Found {len(results.findings)} vulnerabilities"</span>)</code></pre>
+        </div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-file-export"></i> Example 3: Export Reports</div>
+        <p>Save scan results to multiple formats.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex3">Copy</button>
+          <pre id="ex3"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.reporting.export <span class="syntax-kw">import</span> export_reports
+
+config = ScanConfig(url=<span class="syntax-str">"https://example.com"</span>)
+finder = Wolf2XFinder(config)
+results = finder.scan_all()
+
+<span class="syntax-comment"># Export to multiple formats</span>
+export_reports(
+    results,
+    out_prefix=<span class="syntax-str">"security_report"</span>,
+    formats=[<span class="syntax-str">"json"</span>, <span class="syntax-str">"html"</span>, <span class="syntax-str">"csv"</span>, <span class="syntax-str">"pdf"</span>]
+)
+
+<span class="syntax-func">print</span>(<span class="syntax-str">"Reports exported successfully!"</span>)</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- Advanced Tab -->
+    <div id="advanced" class="tab-content">
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-shield-alt"></i> Example 4: Authenticated Scanning</div>
+        <p>Scan protected endpoints using authentication tokens or cookies.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex4">Copy</button>
+          <pre id="ex4"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+
+<span class="syntax-comment"># Method 1: Bearer Token</span>
+config = ScanConfig(
+    url=<span class="syntax-str">"https://api.example.com"</span>,
+    auth_token=<span class="syntax-str">"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."</span>,
+    custom_headers={<span class="syntax-str">"X-API-Version"</span>: <span class="syntax-str">"v2"</span>}
+)
+
+<span class="syntax-comment"># Method 2: Cookie Authentication</span>
+config2 = ScanConfig(
+    url=<span class="syntax-str">"https://example.com/admin"</span>,
+    auth_cookie=<span class="syntax-str">"sessionid=abc123; csrftoken=xyz789"</span>
+)
+
+finder = Wolf2XFinder(config)
+results = finder.scan_all()</code></pre>
+        </div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-bullseye"></i> Example 5: Custom Payloads</div>
+        <p>Add your own vulnerability payloads.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex5">Copy</button>
+          <pre id="ex5"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.payloads.registry <span class="syntax-kw">import</span> PayloadRegistry
+
+<span class="syntax-comment"># Create custom payload registry</span>
+registry = PayloadRegistry.default()
+
+<span class="syntax-comment"># Add custom XSS payloads</span>
+registry.add(<span class="syntax-str">"xss"</span>, [
+    <span class="syntax-str">"&lt;script&gt;alert('{marker}')&lt;/script&gt;"</span>,
+    <span class="syntax-str">"&lt;img src=x onerror=alert('{marker}')&gt;"</span>,
+    <span class="syntax-str">"&lt;svg onload=alert('{marker}')&gt;"</span>
+])
+
+<span class="syntax-comment"># Add custom SQL injection payloads</span>
+registry.add(<span class="syntax-str">"sqli"</span>, [
+    <span class="syntax-str">"' AND 1=1 --"</span>,
+    <span class="syntax-str">"' UNION SELECT username,password FROM users --"</span>,
+    <span class="syntax-str">"'; DROP TABLE users; --"</span>
+])
+
+<span class="syntax-comment"># Load payloads from file</span>
+registry.add_from_file(<span class="syntax-str">"custom_payloads.txt"</span>)
+
+<span class="syntax-comment"># Use in scanner</span>
+config = ScanConfig(url=<span class="syntax-str">"https://example.com"</span>)
+finder = Wolf2XFinder(config, payloads=registry)
+results = finder.scan_all()</code></pre>
+        </div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-tachometer-alt"></i> Example 6: Progress Callback</div>
+        <p>Track scan progress in real-time.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex6">Copy</button>
+          <pre id="ex6"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.utils.progress <span class="syntax-kw">import</span> ScanProgress
+
+<span class="syntax-comment"># Create progress tracker</span>
+progress = ScanProgress(total_steps=<span class="syntax-str">100</span>)
+
+<span class="syntax-comment"># Custom progress handler</span>
+<span class="syntax-kw">def</span> <span class="syntax-func">on_progress</span>(phase, percent):
+    <span class="syntax-func">print</span>(<span class="syntax-str">f"[{percent}%] {phase}"</span>)
+
+config = ScanConfig(url=<span class="syntax-str">"https://example.com"</span>)
+finder = Wolf2XFinder(config, progress_callback=progress)
+
+<span class="syntax-comment"># Scan with progress updates</span>
+results = finder.scan_all()
+progress.finish()
+
+<span class="syntax-func">print</span>(<span class="syntax-str">f"\nScan completed in {progress.get_elapsed():.1f}s"</span>)</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- Integration Tab -->
+    <div id="integration" class="tab-content">
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-cloud-upload-alt"></i> Example 7: Dashboard Integration</div>
+        <p>Push scan results to the PHP dashboard.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex7">Copy</button>
+          <pre id="ex7"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.reporting.push <span class="syntax-kw">import</span> push_results, test_push_url
+
+API_URL = <span class="syntax-str">"http://localhost/Wolf2X-Finder/php/api/ingest.php"</span>
+
+<span class="syntax-comment"># Test API connectivity</span>
+<span class="syntax-kw">if</span> test_push_url(API_URL):
+    <span class="syntax-func">print</span>(<span class="syntax-str">"Dashboard API is reachable"</span>)
+    
+    <span class="syntax-comment"># Run scan</span>
+    config = ScanConfig(url=<span class="syntax-str">"https://example.com"</span>)
+    finder = Wolf2XFinder(config)
+    results = finder.scan_all()
+    
+    <span class="syntax-comment"># Push to dashboard</span>
+    <span class="syntax-kw">try</span>:
+        push_results(results, API_URL)
+        <span class="syntax-func">print</span>(<span class="syntax-str">"Results pushed to dashboard!"</span>)
+    <span class="syntax-kw">except</span> Exception <span class="syntax-kw">as</span> e:
+        <span class="syntax-func">print</span>(<span class="syntax-str">f"Push failed: {e}"</span>)
+<span class="syntax-kw">else</span>:
+    <span class="syntax-func">print</span>(<span class="syntax-str">"Cannot connect to dashboard API"</span>)</code></pre>
+        </div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-envelope"></i> Example 8: Email Notifications</div>
+        <p>Send email alerts for critical findings.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex8">Copy</button>
+          <pre id="ex8"><code><span class="syntax-kw">import</span> smtplib
+<span class="syntax-kw">from</span> email.mime.text <span class="syntax-kw">import</span> MIMEText
+<span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+
+<span class="syntax-kw">def</span> <span class="syntax-func">scan_and_notify</span>(url, email_to):
+    config = ScanConfig(url=url)
+    finder = Wolf2XFinder(config)
+    results = finder.scan_all()
+    
+    <span class="syntax-comment"># Check for critical findings</span>
+    critical = [f <span class="syntax-kw">for</span> f <span class="syntax-kw">in</span> results.findings <span class="syntax-kw">if</span> f.severity == <span class="syntax-str">"Critical"</span>]
+    
+    <span class="syntax-kw">if</span> critical:
+        <span class="syntax-comment"># Build email body</span>
+        body = <span class="syntax-str">f"Critical vulnerabilities found on {url}:\n\n"</span>
+        <span class="syntax-kw">for</span> f <span class="syntax-kw">in</span> critical:
+            body += <span class="syntax-str">f"- {f.vuln_type}: {f.title}\n"</span>
+        
+        <span class="syntax-comment"># Send email (configure SMTP settings)</span>
+        msg = MIMEText(body)
+        msg[<span class="syntax-str">'Subject'</span>] = <span class="syntax-str">f"Security Alert: {len(critical)} Critical Issues"</span>
+        msg[<span class="syntax-str">'From'</span>] = <span class="syntax-str">"security@company.com"</span>
+        msg[<span class="syntax-str">'To'</span>] = email_to
+        
+        <span class="syntax-kw">with</span> smtplib.SMTP(<span class="syntax-str">"smtp.gmail.com"</span>, <span class="syntax-str">587</span>) <span class="syntax-kw">as</span> server:
+            server.starttls()
+            server.login(<span class="syntax-str">"user"</span>, <span class="syntax-str">"pass"</span>)
+            server.send_message(msg)
+
+<span class="syntax-comment"># Run</span>
+scan_and_notify(<span class="syntax-str">"https://example.com"</span>, <span class="syntax-str">"admin@company.com"</span>)</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- Automation Tab -->
+    <div id="automation" class="tab-content">
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-robot"></i> Example 9: Batch Scanning</div>
+        <p>Scan multiple targets from a list.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex9">Copy</button>
+          <pre id="ex9"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.reporting.export <span class="syntax-kw">import</span> export_reports
+<span class="syntax-kw">import</span> json
+
+<span class="syntax-kw">def</span> <span class="syntax-func">batch_scan</span>(urls, output_dir=<span class="syntax-str">"reports"</span>):
+    <span class="syntax-comment">"""Scan multiple URLs and save individual reports"""</span>
+    all_results = []
+    
+    <span class="syntax-kw">for</span> i, url <span class="syntax-kw">in</span> <span class="syntax-func">enumerate</span>(urls, <span class="syntax-str">1</span>):
+        <span class="syntax-func">print</span>(<span class="syntax-str">f"\n[{i}/{len(urls)}] Scanning: {url}"</span>)
+        
+        config = ScanConfig(url=url, max_pages=<span class="syntax-str">5</span>)
+        finder = Wolf2XFinder(config)
+        results = finder.scan_all()
+        
+        <span class="syntax-comment"># Save individual report</span>
+        export_reports(results, out_prefix=<span class="syntax-str">f"{output_dir}/scan_{i}"</span>, formats=[<span class="syntax-str">"json"</span>])
+        
+        all_results.append({
+            <span class="syntax-str">"url"</span>: url,
+            <span class="syntax-str">"pages"</span>: results.total_pages,
+            <span class="syntax-str">"findings"</span>: len(results.findings)
+        })
+    
+    <span class="syntax-comment"># Save summary</span>
+    <span class="syntax-kw">with</span> <span class="syntax-func">open</span>(<span class="syntax-str">f"{output_dir}/summary.json"</span>, <span class="syntax-str">"w"</span>) <span class="syntax-kw">as</span> f:
+        json.dump(all_results, f, indent=<span class="syntax-str">2</span>)
+    
+    <span class="syntax-func">print</span>(<span class="syntax-str">f"\n✓ Batch scan complete. Reports saved to {output_dir}/"</span>)
+
+<span class="syntax-comment"># List of targets</span>
+targets = [
+    <span class="syntax-str">"https://site1.com"</span>,
+    <span class="syntax-str">"https://site2.com"</span>,
+    <span class="syntax-str">"https://site3.com"</span>
+]
+
+batch_scan(targets)</code></pre>
+        </div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-filter"></i> Example 10: Filtered Reports</div>
+        <p>Generate reports based on severity levels.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex10">Copy</button>
+          <pre id="ex10"><code><span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.core.types <span class="syntax-kw">import</span> ScanResults, Finding
+<span class="syntax-kw">from</span> dataclasses <span class="syntax-kw">import</span> replace
+
+<span class="syntax-kw">def</span> <span class="syntax-func">filter_by_severity</span>(results: ScanResults, min_severity: <span class="syntax-str">str</span> = <span class="syntax-str">"Medium"</span>):
+    <span class="syntax-comment">"""Filter results to include only specified severity and above"""</span>
+    
+    severity_order = [<span class="syntax-str">"Low"</span>, <span class="syntax-str">"Medium"</span>, <span class="syntax-str">"High"</span>, <span class="syntax-str">"Critical"</span>]
+    min_index = severity_order.index(min_severity)
+    
+    filtered = [
+        f <span class="syntax-kw">for</span> f <span class="syntax-kw">in</span> results.findings
+        <span class="syntax-kw">if</span> severity_order.index(f.severity) >= min_index
+    ]
+    
+    <span class="syntax-kw">return</span> replace(results, findings=filtered)
+
+<span class="syntax-comment"># Usage</span>
+config = ScanConfig(url=<span class="syntax-str">"https://example.com"</span>)
+finder = Wolf2XFinder(config)
+results = finder.scan_all()
+
+<span class="syntax-comment"># Generate high-severity only report</span>
+high_risk = filter_by_severity(results, <span class="syntax-str">"High"</span>)
+<span class="syntax-func">print</span>(<span class="syntax-str">f"High/Critical findings: {len(high_risk.findings)}"</span>)
+
+<span class="syntax-kw">from</span> wolf2xfinder.reporting.export <span class="syntax-kw">import</span> export_reports
+export_reports(high_risk, out_prefix=<span class="syntax-str">"high_risk_only"</span>, formats=[<span class="syntax-str">"pdf"</span>, <span class="syntax-str">"json"</span>])</code></pre>
+        </div>
+      </section>
+
+      <section class="example-card">
+        <div class="example-title"><i class="fas fa-history"></i> Example 11: Scheduled Scans</div>
+        <p>Automate periodic security scans with scheduling.</p>
+        <div class="codeblock">
+          <button class="copy" data-copy-target="ex11">Copy</button>
+          <pre id="ex11"><code><span class="syntax-kw">import</span> schedule
+<span class="syntax-kw">import</span> time
+<span class="syntax-kw">from</span> datetime <span class="syntax-kw">import</span> datetime
+<span class="syntax-kw">from</span> wolf2xfinder.core.scanner <span class="syntax-kw">import</span> ScanConfig, Wolf2XFinder
+<span class="syntax-kw">from</span> wolf2xfinder.reporting.push <span class="syntax-kw">import</span> push_results
+
+API_URL = <span class="syntax-str">"http://localhost/Wolf2X-Finder/php/api/ingest.php"</span>
+TARGET = <span class="syntax-str">"https://example.com"</span>
+
+<span class="syntax-kw">def</span> <span class="syntax-func">daily_scan</span>():
+    <span class="syntax-func">print</span>(<span class="syntax-str">f"[{datetime.now()}] Starting scheduled scan..."</span>)
+    
+    config = ScanConfig(url=TARGET, max_pages=<span class="syntax-str">10</span>)
+    finder = Wolf2XFinder(config)
+    results = finder.scan_all()
+    
+    <span class="syntax-comment"># Push to dashboard</span>
+    <span class="syntax-kw">try</span>:
+        push_results(results, API_URL)
+        <span class="syntax-func">print</span>(<span class="syntax-str">f"✓ Scan complete. {len(results.findings)} findings pushed."</span>)
+    <span class="syntax-kw">except</span> Exception <span class="syntax-kw">as</span> e:
+        <span class="syntax-func">print</span>(<span class="syntax-str">f"✗ Push failed: {e}"</span>)
+
+<span class="syntax-comment"># Schedule daily at 2 AM</span>
+schedule.every().day.at(<span class="syntax-str">"02:00"</span>).do(daily_scan)
+
+<span class="syntax-func">print</span>(<span class="syntax-str">"Scheduler started. Press Ctrl+C to stop."</span>)
+<span class="syntax-kw">while</span> <span class="syntax-str">True</span>:
+    schedule.run_pending()
+    time.sleep(<span class="syntax-str">60</span>)  <span class="syntax-comment"># Check every minute</span></code></pre>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2><i class="fas fa-lightbulb"></i> Tips & Best Practices</h2>
+      <div class="grid2">
+        <div class="kv">
+          <div class="k"><i class="fas fa-lock"></i> Rate Limiting</div>
+          <div class="v">Always use <code>rate_limit</code> when scanning production sites to avoid being blocked or overwhelming the server.</div>
+        </div>
+        <div class="kv">
+          <div class="k"><i class="fas fa-user-shield"></i> Authentication</div>
+          <div class="v">Use <code>auth_token</code> or <code>auth_cookie</code> to scan authenticated areas of your application.</div>
+        </div>
+        <div class="kv">
+          <div class="k"><i class="fas fa-file-code"></i> Custom Payloads</div>
+          <div class="v">Create organization-specific payloads for testing business logic vulnerabilities.</div>
+        </div>
+        <div class="kv">
+          <div class="k"><i class="fas fa-chart-line"></i> Monitoring</div>
+          <div class="v">Integrate with the dashboard for historical tracking and trend analysis.</div>
+        </div>
+        <div class="kv">
+          <div class="k"><i class="fas fa-exclamation-triangle"></i> Legal</div>
+          <div class="v">Only scan systems you own or have explicit written permission to test.</div>
+        </div>
+        <div class="kv">
+          <div class="k"><i class="fas fa-save"></i> Persistence</div>
+          <div class="v">Always export reports in multiple formats for compliance and documentation.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-image"><img src="images/footer.png" alt="Cyber Wolf Team" /></div>
+      <div>Cyber Wolf Team - www.cyberwolf.pro</div>
+      <div class="muted">Use only on systems you own or where you have explicit permission.</div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+  <script>
+    function showTab(tabName, btnElement) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabName).classList.add('active');
+      btnElement.classList.add('active');
+    }
+  </script>
+</body>
+</html>

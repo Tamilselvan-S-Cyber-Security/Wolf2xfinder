@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wolf2XFinder - Programming Keywords & API Reference</title>
+  <link rel="icon" type="image/png" href="images/logo/wolf2xfinder.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    .keyword { background: rgba(0, 229, 255, 0.2); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+    .class-ref { color: #00E5FF; font-weight: bold; }
+    .method-ref { color: #7db9a3; }
+    .type-ref { color: #b97da3; }
+    .param { color: #7da3b9; font-style: italic; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--grid); }
+    th { background: var(--header); color: var(--accent); }
+    tr:hover { background: rgba(0, 229, 255, 0.05); }
+  </style>
+  <script>(function(){try{var t=localStorage.getItem("w2x-theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="logo" src="images/logo/wolf2xfinder.png" alt="Wolf2XFinder" />
+      </div>
+      <nav class="nav">
+        <a href="main.html">Home</a>
+        <a href="setup.html">Setup</a>
+        <a href="keywords.html">API/Keywords</a>
+        <a href="programming.html">Examples</a>
+        <a href="main.html#commands">Commands</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1><i class="fas fa-book"></i> Programming Keywords & API Reference</h1>
+      <p class="lead">Complete reference for Wolf2XFinder classes, methods, types, and programming concepts.</p>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-cubes"></i> Core Classes</h2>
+      <table>
+        <tr><th>Class</th><th>Module</th><th>Description</th></tr>
+        <tr><td><span class="class-ref">Wolf2XFinder</span></td><td>core.scanner</td><td>Main scanner orchestrator class</td></tr>
+        <tr><td><span class="class-ref">ScanConfig</span></td><td>core.scanner</td><td>Configuration dataclass for scans</td></tr>
+        <tr><td><span class="class-ref">PayloadRegistry</span></td><td>payloads.registry</td><td>Manages vulnerability payloads</td></tr>
+        <tr><td><span class="class-ref">ScanResults</span></td><td>core.types</td><td>Scan output data structure</td></tr>
+        <tr><td><span class="class-ref">Finding</span></td><td>core.types</td><td>Individual vulnerability finding</td></tr>
+        <tr><td><span class="class-ref">PushError</span></td><td>reporting.push</td><td>Exception for API push failures</td></tr>
+        <tr><td><span class="class-ref">ScanProgress</span></td><td>utils.progress</td><td>Progress tracking with UI updates</td></tr>
+        <tr><td><span class="class-ref">ProgressSpinner</span></td><td>utils.progress</td><td>Animated loading spinner</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-cogs"></i> Key Methods & Functions</h2>
+      
+      <h3>Wolf2XFinder Methods</h3>
+      <table>
+        <tr><th>Method</th><th>Parameters</th><th>Returns</th><th>Description</th></tr>
+        <tr><td><span class="method-ref">__init__</span></td><td>config, payloads, progress_callback</td><td>Wolf2XFinder</td><td>Initialize scanner with config</td></tr>
+        <tr><td><span class="method-ref">scan_all</span></td><td>-</td><td>ScanResults</td><td>Run complete vulnerability scan</td></tr>
+        <tr><td><span class="method-ref">add_payloads</span></td><td>vuln_type, payloads</td><td>Wolf2XFinder</td><td>Add custom payloads (chainable)</td></tr>
+        <tr><td><span class="method-ref">_apply_rate_limit</span></td><td>-</td><td>None</td><td>Internal rate limiting</td></tr>
+        <tr><td><span class="method-ref">_update_progress</span></td><td>phase, increment</td><td>None</td><td>Internal progress update</td></tr>
+      </table>
+
+      <h3>PayloadRegistry Methods</h3>
+      <table>
+        <tr><th>Method</th><th>Parameters</th><th>Returns</th><th>Description</th></tr>
+        <tr><td><span class="method-ref">default</span></td><td>-</td><td>PayloadRegistry</td><td>Get default payloads (classmethod)</td></tr>
+        <tr><td><span class="method-ref">add</span></td><td>vuln_type, payloads</td><td>None</td><td>Add payloads to registry</td></tr>
+        <tr><td><span class="method-ref">add_from_file</span></td><td>filepath</td><td>None</td><td>Load payloads from text file</td></tr>
+        <tr><td><span class="method-ref">render</span></td><td>vuln_type, marker</td><td>list[str]</td><td>Render payloads with marker</td></tr>
+      </table>
+
+      <h3>Utility Functions</h3>
+      <table>
+        <tr><th>Function</th><th>Module</th><th>Description</th></tr>
+        <tr><td><span class="method-ref">push_results</span></td><td>reporting.push</td><td>POST results to API endpoint</td></tr>
+        <tr><td><span class="method-ref">test_push_url</span></td><td>reporting.push</td><td>Test API connectivity</td></tr>
+        <tr><td><span class="method-ref">export_reports</span></td><td>reporting.export</td><td>Export to multiple formats</td></tr>
+        <tr><td><span class="method-ref">print_banner</span></td><td>utils.banner</td><td>Display ASCII art banner</td></tr>
+        <tr><td><span class="method-ref">print_scan_start</span></td><td>utils.banner</td><td>Display scan initiation message</td></tr>
+        <tr><td><span class="method-ref">print_scan_complete</span></td><td>utils.banner</td><td>Display scan completion summary</td></tr>
+        <tr><td><span class="method-ref">print_status</span></td><td>utils.progress</td><td>Print status message with icon</td></tr>
+        <tr><td><span class="method-ref">print_vulnerability</span></td><td>utils.progress</td><td>Print finding in real-time</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-database"></i> Data Types & Structures</h2>
+      
+      <h3>ScanConfig Dataclass</h3>
+      <div class="codeblock">
+        <pre><code>@dataclass(frozen=True)
+class ScanConfig:
+    url: str                    # Target URL
+    timeout: float = 12.0       # Request timeout
+    max_pages: int = 10         # Max pages to crawl
+    user_agent: str = "wolf2xfinder/0.1"
+    verify_tls: bool = True     # TLS verification
+    rate_limit: float = 0.0     # Seconds between requests
+    auth_token: str = ""        # Bearer token
+    auth_cookie: str = ""       # Cookie string
+    custom_headers: dict | None = None</code></pre>
+      </div>
+
+      <h3>Finding Dataclass</h3>
+      <div class="codeblock">
+        <pre><code>@dataclass(frozen=True)
+class Finding:
+    vuln_type: str              # Vulnerability type
+    title: str                  # Finding title
+    severity: str               # Critical/High/Medium/Low
+    url: str                    # Affected URL
+    evidence: str               # Proof/evidence
+    recommendation: str         # Remediation advice</code></pre>
+      </div>
+
+      <h3>ScanResults Dataclass</h3>
+      <div class="codeblock">
+        <pre><code>@dataclass(frozen=True)
+class ScanResults:
+    target: str                 # Scanned target
+    generated_at: str           # ISO timestamp
+    total_pages: int            # Pages scanned
+    findings: list[Finding]     # List of findings
+    meta: dict                  # Metadata (team, website, etc)</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-bullseye"></i> Vulnerability Check Functions</h2>
+      <table>
+        <tr><th>Function</th><th>Parameters</th><th>Description</th></tr>
+        <tr><td><span class="method-ref">check_basic_security_headers</span></td><td>pages</td><td>Security headers analysis</td></tr>
+        <tr><td><span class="method-ref">check_csrf_forms</span></td><td>pages</td><td>CSRF token validation</td></tr>
+        <tr><td><span class="method-ref">check_reflected_xss</span></td><td>session, target, payloads</td><td>Reflected XSS testing</td></tr>
+        <tr><td><span class="method-ref">check_xss_dom</span></td><td>session, target, payloads</td><td>DOM-based XSS testing</td></tr>
+        <tr><td><span class="method-ref">check_sqli_error_based</span></td><td>session, target, payloads</td><td>Error-based SQL injection</td></tr>
+        <tr><td><span class="method-ref">check_nosql</span></td><td>session, target, payloads</td><td>NoSQL injection testing</td></tr>
+        <tr><td><span class="method-ref">check_ssrf</span></td><td>session, target, payloads</td><td>Server-Side Request Forgery</td></tr>
+        <tr><td><span class="method-ref">check_lfi</span></td><td>session, target, payloads</td><td>Local File Inclusion</td></tr>
+        <tr><td><span class="method-ref">check_rfi</span></td><td>session, target, payloads</td><td>Remote File Inclusion</td></tr>
+        <tr><td><span class="method-ref">check_path_traversal</span></td><td>session, target, payloads</td><td>Path/directory traversal</td></tr>
+        <tr><td><span class="method-ref">check_command_injection</span></td><td>session, target, payloads</td><td>OS command injection</td></tr>
+        <tr><td><span class="method-ref">check_open_redirect</span></td><td>session, target, payloads</td><td>Open redirect testing</td></tr>
+        <tr><td><span class="method-ref">check_information_disclosure</span></td><td>pages</td><td>Sensitive info exposure</td></tr>
+        <tr><td><span class="method-ref">check_ssl_tls_issues</span></td><td>session, target</td><td>SSL/TLS configuration</td></tr>
+        <tr><td><span class="method-ref">check_cors_misconfig</span></td><td>session, target</td><td>CORS policy issues</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-key"></i> Python Keywords Used</h2>
+      <div class="grid2">
+        <div class="kv"><div class="k"><span class="keyword">@dataclass</span></div><div class="v">Decorator for automatic special method generation</div></div>
+        <div class="kv"><div class="k"><span class="keyword">@classmethod</span></div><div class="v">Decorator for class-level methods</div></div>
+        <div class="kv"><div class="k"><span class="keyword">from __future__ import annotations</span></div><div class="v">Enable postponed evaluation of annotations (PEP 563)</div></div>
+        <div class="kv"><div class="k"><span class="keyword">frozen=True</span></div><div class="v">Makes dataclass immutable</div></div>
+        <div class="kv"><div class="k"><span class="keyword">|</span> (Union)</div><div class="v">Type union operator (Python 3.10+)</div></div>
+        <div class="kv"><div class="k"><span class="keyword">None</span></div><div class="v">Null value for optional parameters</div></div>
+        <div class="kv"><div class="k"><span class="keyword">raise_for_status()</span></div><div class="v">HTTP error handling from requests library</div></div>
+        <div class="kv"><div class="k"><span class="keyword">threading.Thread</span></div><div class="v">For progress spinner animations</div></div>
+        <div class="kv"><div class="k"><span class="keyword">requests.Session</span></div><div class="v">Persistent HTTP session with connection pooling</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-box-open"></i> Package Structure</h2>
+      <div class="codeblock">
+        <pre><code>wolf2xfinder/
+├── __init__.py              # Package initialization
+├── __main__.py              # Entry point for python -m
+├── cli.py                   # Command-line interface
+├── core/
+│   ├── __init__.py
+│   ├── scanner.py           # Wolf2XFinder main class
+│   └── types.py             # ScanConfig, Finding, ScanResults
+├── payloads/
+│   ├── __init__.py
+│   └── registry.py          # PayloadRegistry class
+├── scanners/
+│   ├── __init__.py
+│   └── checks.py            # All vulnerability checks
+├── reporting/
+│   ├── __init__.py
+│   ├── export.py            # Report export dispatcher
+│   ├── push.py              # API push functionality
+│   └── formats/             # Format handlers
+│       ├── __init__.py
+│       ├── csv_export.py
+│       ├── html_export.py
+│       ├── json_export.py
+│       └── pdf_export.py
+└── utils/
+    ├── __init__.py
+    ├── banner.py            # ASCII art & UI
+    └── progress.py          # Progress bars & spinners</code></pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-globe"></i> External Dependencies</h2>
+      <table>
+        <tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+        <tr><td>requests</td><td>>=2.31.0</td><td>HTTP library for API calls</td></tr>
+        <tr><td>beautifulsoup4</td><td>>=4.12.0</td><td>HTML parsing for link extraction</td></tr>
+        <tr><td>reportlab</td><td>>=3.6.0</td><td>PDF report generation</td></tr>
+        <tr><td>lxml</td><td>>=4.9.0</td><td>Fast XML/HTML parser</td></tr>
+        <tr><td>colorama</td><td>>=0.4.6</td><td>Cross-platform ANSI colors</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-palette"></i> ASCII Art & UI Components</h2>
+      
+      <h3>Banner Components</h3>
+      <ul>
+        <li><span class="keyword">BANNER_SIMPLE</span> - Main ASCII header</li>
+        <li><span class="keyword">WOLF_ASCII</span> - Large wolf logo</li>
+        <li><span class="keyword">WOLF_COMPACT</span> - Small wolf icon</li>
+        <li><span class="keyword">LOADING_FRAMES</span> - Spinner animation frames</li>
+      </ul>
+
+      <h3>Color Codes (ANSI)</h3>
+      <div class="codeblock">
+        <pre><code>COLORS = {
+    "reset": "\033[0m",
+    "bold": "\033[1m",
+    "red": "\033[91m",      # Critical/High severity
+    "green": "\033[92m",    # Success/Low severity
+    "yellow": "\033[93m",   # Warning/Medium severity
+    "blue": "\033[94m",     # Info messages
+    "magenta": "\033[95m",
+    "cyan": "\033[96m",     # Banner accent
+    "white": "\033[97m",
+}</code></pre>
+      </div>
+
+      <h3>Emoji Icons</h3>
+      <table>
+        <tr><th>Icon</th><th>Meaning</th><th>Usage</th></tr>
+        <tr><td>🔍</td><td>scan</td><td>Scanning in progress</td></tr>
+        <tr><td>ℹ️</td><td>info</td><td>Information messages</td></tr>
+        <tr><td>✅</td><td>success</td><td>Operation completed</td></tr>
+        <tr><td>⚠️</td><td>warning</td><td>Caution/Findings detected</td></tr>
+        <tr><td>❌</td><td>error</td><td>Error occurred</td></tr>
+        <tr><td>🔒</td><td>lock</td><td>Authentication enabled</td></tr>
+        <tr><td>🌐</td><td>web</td><td>Network operations</td></tr>
+        <tr><td>🔴</td><td>Critical/High</td><td>Severity indicator</td></tr>
+        <tr><td>🟠</td><td>High</td><td>Severity indicator</td></tr>
+        <tr><td>🟡</td><td>Medium</td><td>Severity indicator</td></tr>
+        <tr><td>🟢</td><td>Low</td><td>Severity indicator</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-bolt"></i> Performance Keywords</h2>
+      <div class="grid2">
+        <div class="kv"><div class="k"><span class="keyword">rate_limit</span></div><div class="v">Delay between requests (seconds)</div></div>
+        <div class="kv"><div class="k"><span class="keyword">max_pages</span></div><div class="v">Maximum pages to crawl per scan</div></div>
+        <div class="kv"><div class="k"><span class="keyword">timeout</span></div><div class="v">Request timeout threshold</div></div>
+        <div class="kv"><div class="k"><span class="keyword">threading</span></div><div class="v">Used for non-blocking progress animations</div></div>
+        <div class="kv"><div class="k"><span class="keyword">session</span></div><div class="v">requests.Session for connection reuse</div></div>
+        <div class="kv"><div class="k"><span class="keyword">connection pooling</span></div><div class="v">Automatic via requests library</div></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-image"><img src="images/footer.png" alt="Cyber Wolf Team" /></div>
+      <div>Cyber Wolf Team - www.cyberwolf.pro</div>
+      <div class="muted">Use only on systems you own or where you have explicit permission.</div>
+    </footer>
+  </main>
+
+  <script src="scripts.js"></script>
+</body>
+</html>

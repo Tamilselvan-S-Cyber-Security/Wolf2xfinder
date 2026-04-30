@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wolf2XFinder — Welcome</title>
+  <link rel="icon" type="image/png" href="images/logo/wolf2xfinder.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>(function(){try{var t=localStorage.getItem("w2x-theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'EtherealBeauty', Arial, sans-serif;
+    }
+
+    /* ---------- Background grid + glow ---------- */
+    .enter-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .enter-stage::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(0,229,255,0.18), transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(108,99,255,0.18), transparent 35%),
+        url('images/hero.png') center / cover no-repeat;
+      filter: saturate(115%) brightness(0.55);
+      animation: floatbg 10s ease-in-out infinite;
+    }
+    .enter-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11,15,26,0.55), rgba(11,15,26,0.85)),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(0,229,255,0.04) 38px 39px),
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(0,229,255,0.04) 38px 39px);
+      pointer-events: none;
+    }
+
+    /* ---------- Welcome card ---------- */
+    .welcome {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 24px;
+      max-width: 720px;
+      width: 92%;
+      animation: fadeIn 1s ease both;
+    }
+    .welcome.fade-out {
+      animation: fadeOutScale 0.6s ease forwards;
+    }
+
+    .welcome-logo {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 20px;
+      filter: drop-shadow(0 0 22px rgba(0,229,255,0.55));
+      animation: bob 3.4s ease-in-out infinite;
+    }
+
+    .welcome-kicker {
+      display: inline-block;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent);
+      border: 1px solid var(--grid);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0,229,255,0.06);
+      margin-top: 22px;
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-family: 'BigPartyO2Green', Arial, sans-serif;
+      font-size: clamp(48px, 8vw, 96px);
+      line-height: 1;
+      background: linear-gradient(120deg, #ffffff 0%, var(--accent) 55%, var(--accent-secondary) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(0,229,255,0.35));
+    }
+
+    .welcome p {
+      margin: 16px auto 28px;
+      font-family: 'BigPartyO2Green', Arial, sans-serif;
+      color: #ffffff;
+      font-size: clamp(16px, 2.2vw, 22px);
+      max-width: 560px;
+      line-height: 1.5;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.55);
+    }
+
+    /* ---------- ENTER button ---------- */
+    .enter-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 44px;
+      font-family: 'BigPartyO2Green', Arial, sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #0B0F1A;
+      background: linear-gradient(120deg, var(--accent), var(--accent-secondary));
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 40px rgba(0,229,255,0.45),
+                  inset 0 0 0 1px rgba(255,255,255,0.25);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      overflow: hidden;
+    }
+    .enter-btn::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      background: linear-gradient(120deg, var(--accent), var(--accent-secondary), var(--alert), var(--accent));
+      background-size: 300% 300%;
+      filter: blur(14px);
+      opacity: 0.65;
+      z-index: -1;
+      animation: glow 4s linear infinite;
+    }
+    .enter-btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+      transform: skewX(-20deg);
+      transition: left .65s ease;
+    }
+    .enter-btn:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.08); }
+    .enter-btn:hover::after { left: 130%; }
+    .enter-btn:active { transform: translateY(-1px) scale(0.99); }
+    .enter-btn .ic { font-size: 18px; }
+
+    .enter-meta {
+      margin-top: 22px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .enter-meta span { color: var(--accent); }
+
+    /* ---------- Loader overlay ---------- */
+    .loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 26px;
+      background: radial-gradient(ellipse at center, rgba(11,15,26,0.92), rgba(6,9,18,0.98));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s ease;
+    }
+    .loader.show { opacity: 1; pointer-events: auto; }
+    .loader.hide { opacity: 0; }
+
+    /* Scan ring */
+    .ring-wrap {
+      position: relative;
+      width: 200px;
+      height: 200px;
+    }
+    .ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-secondary);
+      animation: spin 1.4s linear infinite;
+      box-shadow: 0 0 30px rgba(0,229,255,0.45);
+    }
+    .ring.r2 {
+      inset: 16px;
+      animation: spin 2.2s linear infinite reverse;
+      border-top-color: var(--accent-secondary);
+      border-right-color: transparent;
+      border-bottom-color: var(--alert);
+      opacity: 0.7;
+    }
+    .ring.r3 {
+      inset: 32px;
+      animation: spin 1.8s linear infinite;
+      border-top-color: transparent;
+      border-right-color: var(--accent);
+      border-left-color: var(--accent);
+      opacity: 0.55;
+    }
+    .ring-logo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-logo img {
+      width: 80px;
+      height: 80px;
+      filter: drop-shadow(0 0 14px rgba(0,229,255,0.55));
+      animation: pulseLogo 1.8s ease-in-out infinite;
+    }
+
+    .loader-percent {
+      font-family: 'BigPartyO2Green', Arial, sans-serif;
+      font-size: 38px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 18px rgba(0,229,255,0.6);
+    }
+    .loader-status {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 1.4em;
+      letter-spacing: 0.06em;
+    }
+    .loader-status .tick { color: var(--accent); margin-right: 8px; }
+
+    .loader-bar {
+      width: min(420px, 80%);
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(0,229,255,0.18);
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--alert));
+      box-shadow: 0 0 14px rgba(0,229,255,0.55);
+      transition: width .15s linear;
+    }
+
+    /* Sparkle particles */
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      opacity: 0;
+      animation: rise 6s linear infinite;
+    }
+
+    /* ---------- Animations ---------- */
+    @keyframes fadeIn  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeOutScale { to { opacity: 0; transform: scale(0.94); filter: blur(6px); } }
+    @keyframes spin    { to { transform: rotate(360deg); } }
+    @keyframes pulseLogo { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    @keyframes bob     { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes glow    { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(0.6); opacity: 0; }
+    }
+
+    /* Skip link for already-loaded users */
+    .skip-link {
+      position: absolute;
+      top: 18px; right: 18px;
+      z-index: 5;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--grid);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      transition: color .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .skip-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,229,255,0.08); text-decoration: none; }
+
+    @media (max-width: 520px) {
+      .enter-btn { font-size: 18px; padding: 16px 32px; letter-spacing: 0.22em; }
+      .ring-wrap { width: 160px; height: 160px; }
+      .ring-logo img { width: 60px; height: 60px; }
+      .loader-percent { font-size: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ring, .ring.r2, .ring.r3, .ring-logo img,
+      .welcome-logo, .enter-btn::before, .spark, .enter-stage::before { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="enter-stage">
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="welcome" id="welcome">
+      <img src="images/logo/wolf2xfinder.png" alt="Wolf2XFinder" class="welcome-logo" />
+      <h1>Wolf2XFinder</h1>
+      <p>A modern, beginner-friendly web vulnerability scanner with custom payloads, real-time progress, and multi-format reporting.</p>
+
+      <button class="enter-btn" id="enterBtn" type="button" aria-label="Enter site">
+        <i class="fas fa-shield-halved ic"></i>
+        <span>Enter</span>
+        <i class="fas fa-arrow-right ic"></i>
+      </button>
+
+      <div class="enter-meta">
+        Press <span>Enter</span> · Version <span>0.1.0</span>
+      </div>
+
+      <div class="welcome-kicker">Cyber Wolf Team</div>
+    </div>
+  </div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="ring-wrap">
+      <div class="ring"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="ring-logo"><img src="images/logo/wolf2xfinder.png" alt="" /></div>
+    </div>
+
+    <div class="loader-percent"><span id="loaderPct">0</span>%</div>
+    <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+    <div class="loader-status" id="loaderStatus"><span class="tick">›</span>Initializing…</div>
+  </div>
+
+  <script>
+    (function () {
+      // Build floating sparkles
+      var host = document.getElementById('sparkles');
+      for (var i = 0; i < 36; i++) {
+        var s = document.createElement('span');
+        s.className = 'spark';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top  = (100 + Math.random() * 20) + 'vh';
+        s.style.animationDelay = (Math.random() * 6) + 's';
+        s.style.animationDuration = (4 + Math.random() * 5) + 's';
+        s.style.opacity = (0.3 + Math.random() * 0.7);
+        host.appendChild(s);
+      }
+
+      var welcome = document.getElementById('welcome');
+      var loader  = document.getElementById('loader');
+      var fill    = document.getElementById('loaderFill');
+      var pctEl   = document.getElementById('loaderPct');
+      var statusEl= document.getElementById('loaderStatus');
+      var btn     = document.getElementById('enterBtn');
+
+      var statuses = [
+        'Initializing scanner core…',
+        'Loading payload registry…',
+        'Calibrating vulnerability checks…',
+        'Establishing secure session…',
+        'Compiling reports module…',
+        'Ready — launching dashboard'
+      ];
+      var DURATION = 3000; // 3 seconds
+
+      function go() {
+        if (loader.classList.contains('show')) return;
+        welcome.classList.add('fade-out');
+        loader.classList.add('show');
+        loader.setAttribute('aria-hidden', 'false');
+
+        var start = performance.now();
+        var lastIdx = -1;
+        function tick(now) {
+          var t = Math.min(1, (now - start) / DURATION);
+          var pct = Math.round(t * 100);
+          fill.style.width = pct + '%';
+          pctEl.textContent = pct;
+          var idx = Math.min(statuses.length - 1, Math.floor(t * statuses.length));
+          if (idx !== lastIdx) {
+            statusEl.innerHTML = '<span class="tick">›</span>' + statuses[idx];
+            lastIdx = idx;
+          }
+          if (t < 1) requestAnimationFrame(tick);
+          else {
+            loader.classList.add('hide');
+            setTimeout(function () { window.location.href = 'main.html'; }, 220);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      btn.addEventListener('click', go);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          go();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
