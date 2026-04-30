@@ -102,24 +102,10 @@
     <section id="install" class="card">
       <h2><i class="fas fa-rocket"></i> Quick Install</h2>
       
-      <h3>Option 1: Development Install (Recommended)</h3>
-      <p>From the project root:</p>
+      <p>Install directly from <a href="https://pypi.org/project/wolf2xfinder/0.1.2/" target="_blank" rel="noopener">PyPI</a>:</p>
       <div class="codeblock">
-        <button class="copy" data-copy-target="installCmd1">Copy</button>
-        <pre id="installCmd1"><code>cd C:\Users\HP\Downloads\Wolf2X-Finder
-pip install -e .</code></pre>
-      </div>
-      
-      <h3>Option 2: Install from Wheel</h3>
-      <div class="codeblock">
-        <button class="copy" data-copy-target="installCmd2">Copy</button>
-        <pre id="installCmd2"><code>pip install dist\wolf2xfinder-0.1.0-py3-none-any.whl</code></pre>
-      </div>
-      
-      <h3>Option 3: User Install (No Admin)</h3>
-      <div class="codeblock">
-        <button class="copy" data-copy-target="installCmd3">Copy</button>
-        <pre id="installCmd3"><code>pip install --user dist\wolf2xfinder-0.1.0-py3-none-any.whl</code></pre>
+        <button class="copy" data-copy-target="installCmd">Copy</button>
+        <pre id="installCmd"><code>pip install wolf2xfinder</code></pre>
       </div>
       
       <h3>Verify Installation</h3>
@@ -133,6 +119,16 @@ wolf2xfinder scan --help</code></pre>
     <section id="commands" class="card">
       <h2><i class="fas fa-list-ul"></i> Complete Command Reference</h2>
       
+      <h3>Setup & Run Commands</h3>
+      <div class="codeblock">
+        <button class="copy" data-copy-target="setupRun">Copy</button>
+        <pre id="setupRun"><code># Setup configuration
+wolf2xfinder setup
+
+# Run without commands (interactive mode)
+wolf2xfinder run</code></pre>
+      </div>
+
       <h3>Basic Scan Commands</h3>
       <div class="codeblock">
         <button class="copy" data-copy-target="basicScan">Copy</button>
@@ -148,7 +144,7 @@ wolf2xfinder scan https://example.com --timeout 15
 # Scan without TLS verification (for self-signed certs)
 wolf2xfinder scan https://example.com --insecure</code></pre>
       </div>
-      
+
       <h3>Advanced Scan Options</h3>
       <div class="codeblock">
         <button class="copy" data-copy-target="advancedScan">Copy</button>
